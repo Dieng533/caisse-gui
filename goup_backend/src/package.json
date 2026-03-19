@@ -1,0 +1,19 @@
+{
+  "name": "goup-backend-src",
+  "version": "1.0.0",
+  "description": "Package.json temporaire pour Render - Redirige vers la racine",
+  "main": "../start.js",
+  "scripts": {
+    "start": "cd .. && npm start",
+    "build": "cd .. && npm run build",
+    "install": "bash install.sh",
+    "dev": "cd .. && npm run dev",
+    "local": "cd .. && npm run local"
+  },
+  "keywords": ["tontine", "epargne", "nodejs", "render"],
+  "author": "GO'UP Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
