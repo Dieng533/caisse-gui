@@ -69,12 +69,15 @@ class _JoinGroupPageState extends State<JoinGroupPage> {
     });
 
     try {
-      // Rechercher le groupe par code d'invitation
-      var groupData = await ApiService.searchPublicGroup(inviteCodeController.text);
+      // Utiliser la nouvelle méthode pour vérifier le code d'invitation
+      var response = await ApiService.verifyInviteCode(inviteCodeController.text.trim());
+      
+      print("Réponse vérification code: $response");
       
       setState(() {
         loading = false;
-        codeValid = groupData != null && groupData.isNotEmpty;
+        // Vérifier si la réponse contient un groupe valide
+        codeValid = response['groupe'] != null || response['valid'] == true;
       });
 
       if (codeValid) {
@@ -93,6 +96,7 @@ class _JoinGroupPageState extends State<JoinGroupPage> {
         );
       }
     } catch (e) {
+      print("Erreur vérification code: $e");
       setState(() {
         loading = false;
         codeValid = false;

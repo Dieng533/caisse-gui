@@ -199,6 +199,27 @@ class ApiService {
   }
 
   // ===============================
+  // VÉRIFIER CODE D'INVITATION
+  // ===============================
+
+  static Future verifyInviteCode(
+    String inviteCode
+  ) async {
+
+    final response = await http.post(
+      Uri.parse("$baseUrl/groupes/verify-code"),
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: jsonEncode({
+        "inviteCode": inviteCode,
+      }),
+    );
+
+    return jsonDecode(response.body);
+  }
+
+  // ===============================
   // RECHERCHER GROUPE PUBLIC
   // ===============================
 
