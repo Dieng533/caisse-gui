@@ -6,13 +6,22 @@ const port = process.env.PORT || 5000;
 const dbUrl = process.env.DB_URL;
 const jwtSecret = process.env.JWT_SECRET;
 
+console.log('🔧 Configuration Render:');
+console.log(`📊 PORT: ${port}`);
+console.log(`🔑 DB_URL: ${dbUrl ? 'Défini' : 'Non défini'}`);
+console.log(`🔐 JWT_SECRET: ${jwtSecret ? 'Défini' : 'Non défini'}`);
+console.log(`🌍 NODE_ENV: ${process.env.NODE_ENV || 'development'}`);
+console.log('');
+
 if (!dbUrl) {
   console.error('❌ DB_URL non défini dans les variables d\'environnement');
+  console.error('💡 Solution: Ajouter DB_URL dans Render Dashboard → Environment Variables');
   process.exit(1);
 }
 
 if (!jwtSecret) {
   console.error('❌ JWT_SECRET non défini dans les variables d\'environnement');
+  console.error('💡 Solution: Ajouter JWT_SECRET dans Render Dashboard → Environment Variables');
   process.exit(1);
 }
 

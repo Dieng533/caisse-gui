@@ -2,9 +2,10 @@
   "name": "goup-backend",
   "version": "1.0.0",
   "description": "Backend pour l'application de tontine GO'UP",
-  "main": "src/render-server.js",
+  "main": "start.js",
   "scripts": {
-    "start": "node src/render-server.js",
+    "start": "node start.js",
+    "render": "node src/render-server.js",
     "dev": "node src/render-server.js",
     "local": "node src/simple-server.js"
   },
