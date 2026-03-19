@@ -7,7 +7,8 @@
     "start": "node start.js",
     "render": "node src/render-server.js",
     "dev": "node src/render-server.js",
-    "local": "node src/simple-server.js"
+    "local": "node src/simple-server.js",
+    "docker": "docker build -t goup-backend . && docker run -p 5000:5000 goup-backend"
   },
   "keywords": ["tontine", "epargne", "nodejs", "express"],
   "author": "GO'UP Team",

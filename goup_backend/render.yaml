@@ -1,0 +1,59 @@
+# Render Configuration File
+# Forces the correct startup behavior
+
+services:
+  # Type of service
+  type: web
+  
+  # Name of your service
+  name: goup-backend-api
+  
+  # Environment variables
+  env:
+    # Database configuration
+    - key: DB_URL
+      value: postgresql://neondb_owner:npg_G6qirPJnWdC9@ep-odd-violet-alakf85i-pooler.c-3.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      type: secret
+      
+    # JWT secret
+    - key: JWT_SECRET
+      value: goup_secret_key
+      type: secret
+      
+    # Node environment
+    - key: NODE_ENV
+      value: production
+      
+    # Server port
+    - key: PORT
+      value: 5000
+  
+  # Build configuration
+  build:
+    # Install dependencies
+    buildCommand: npm install
+    
+    # Start command
+    startCommand: node start.js
+  
+  # Runtime
+  runtime: node
+  
+  # Node version
+  nodeVersion: 18.15.0
+  
+  # Health check
+  healthCheck:
+    http:
+      path: /health
+      port: 5000
+      initialDelaySeconds: 30
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 3
+  
+  # Auto-deploy
+  autoDeploy: true
+  
+  # Plan
+  plan: free
