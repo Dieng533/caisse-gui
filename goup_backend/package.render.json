@@ -1,0 +1,19 @@
+{
+  "name": "goup-backend-render",
+  "version": "1.0.0",
+  "description": "Backend GO'UP pour Render avec PostgreSQL Neon",
+  "main": "src/render-server.js",
+  "scripts": {
+    "start": "node src/render-server.js",
+    "dev": "node src/render-server.js"
+  },
+  "keywords": ["tontine", "epargne", "nodejs", "render", "neon", "postgresql"],
+  "author": "GO'UP Team",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.11.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "goup-backend",
+  "version": "1.0.0",
+  "description": "Backend pour l'application de tontine GO'UP",
+  "main": "src/render-server.js",
+  "scripts": {
+    "start": "node src/render-server.js",
+    "dev": "node src/render-server.js",
+    "local": "node src/simple-server.js"
+  },
+  "keywords": ["tontine", "epargne", "nodejs", "express"],
+  "author": "GO'UP Team",
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.11.3",
+    "axios": "^1.13.6",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.0",
+    "express-validator": "^7.3.1",
+    "helmet": "^8.1.0",
+    "jsdoc": "^4.0.5",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
