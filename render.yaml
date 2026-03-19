@@ -1,0 +1,75 @@
+# Render Configuration File - SOLUTION FINALE
+# Force la bonne structure et les bonnes commandes
+
+services:
+  # Type de service
+  type: web
+  
+  # Nom de votre service
+  name: goup-backend-api
+  
+  # Configuration de build
+  build:
+    # Commande de build personnalisée
+    buildCommand: |
+      cd .. && \
+      if [ -f "package.json" ]; then \
+        echo "📦 Installation des dépendances à la racine..."; \
+        npm install; \
+        echo "✅ Installation terminée"; \
+      else \
+        echo "❌ package.json non trouvé à la racine"; \
+        ls -la; \
+        exit 1; \
+      fi
+    
+    # Commande de démarrage
+    startCommand: |
+      cd .. && \
+      if [ -f "start.js" ]; then \
+        echo "🚀 Démarrage avec start.js"; \
+        npm start; \
+      else \
+        echo "❌ start.js non trouvé"; \
+        exit 1; \
+      fi
+  
+  # Runtime
+  runtime: node
+  
+  # Node version
+  nodeVersion: 18.15.0
+  
+  # Environment variables
+  env:
+    # Database configuration
+    - key: DB_URL
+      value: postgresql://neondb_owner:npg_G6qirPJnWdC9@ep-odd-violet-alakf85i-pooler.c-3.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      
+    # JWT secret
+    - key: JWT_SECRET
+      value: goup_secret_key
+      
+    # Node environment
+    - key: NODE_ENV
+      value: production
+      
+    # Server port
+    - key: PORT
+      value: 5000
+  
+  # Health check
+  healthCheck:
+    http:
+      path: /health
+      port: 5000
+      initialDelaySeconds: 30
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 3
+  
+  # Auto-deploy
+  autoDeploy: true
+  
+  # Plan
+  plan: free

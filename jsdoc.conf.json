@@ -1,0 +1,137 @@
+{
+  "source": {
+    "include": ["./src/"],
+    "exclude": ["node_modules/"]
+  },
+  "plugins": [
+    {
+      "name": "swagger-jsdoc",
+      "options": {
+        "info": {
+          "title": "API GO'UP - Tontine en Ligne",
+          "version": "1.0.0",
+          "description": "Documentation de l'API pour l'application de tontine GO'UP",
+          "contact": {
+            "name": "Support GO'UP",
+            "email": "support@goup.com"
+          }
+        },
+        "servers": [
+          {
+            "url": "http://localhost:5000/api",
+            "description": "Serveur de développement"
+          }
+        ],
+        "components": {
+          "securitySchemes": {
+            "bearerAuth": {
+              "type": "http",
+              "scheme": "bearer",
+              "bearerFormat": "JWT",
+              "description": "Authentification JWT"
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          {
+            "name": "Authentification",
+            "description": "Opérations d'authentification"
+          },
+          {
+            "name": "Groupes",
+            "description": "Gestion des groupes de tontine"
+          },
+          {
+            "name": "Utilisateurs",
+            "description": "Gestion des profils utilisateurs"
+          }
+        ],
+        "definitions": {
+          "User": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "nom": {
+                "type": "string"
+              },
+              "prenom": {
+                "type": "string"
+              },
+              "telephone": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": ["admin", "user"]
+              }
+            }
+          },
+          "Groupe": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "nom": {
+                "type": "string"
+              },
+              "montantCotisation": {
+                "type": "integer"
+              },
+              "nombreMembres": {
+                "type": "integer"
+              },
+              "frequence": {
+                "type": "string",
+                "enum": ["journalier", "hebdomadaire", "mensuel", "trimestriel", "annuel"]
+              },
+              "inviteCode": {
+                "type": "string"
+              }
+            }
+          },
+          "Membre": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "nom": {
+                "type": "string"
+              },
+              "telephone": {
+                "type": "string"
+              },
+              "UserId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "GroupeId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "templates": {
+    "clever": {
+      "outputFile": "swagger.json"
+    }
+  }
+}
