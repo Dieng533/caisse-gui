@@ -316,7 +316,7 @@ class _MyGroupsPageState extends State<MyGroupsPage> {
                           ),
                           SizedBox(height: 4),
                           Text(
-                            "ID: ${groupe['id']?.toString().substring(0, 8) ?? 'N/A'}...",
+                            "ID: ${groupe['id']?.toString().substring(0, groupe['id'].toString().length > 8 ? 8 : groupe['id'].toString().length) ?? 'N/A'}...",
                             style: GoogleFonts.poppins(
                               fontSize: 12,
                               color: whiteColor.withOpacity(0.6),

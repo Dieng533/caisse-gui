@@ -440,34 +440,40 @@ class _SearchGroupPageState extends State<SearchGroupPage> {
                                             SizedBox(height: 4),
                                             Row(
                                               children: [
-                                                Container(
-                                                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                                  decoration: BoxDecoration(
-                                                    color: primaryColor.withOpacity(0.2),
-                                                    borderRadius: BorderRadius.circular(8),
-                                                  ),
-                                                  child: Text(
-                                                    "${groupe["montantCotisation"] ?? '0'} FCFA",
-                                                    style: GoogleFonts.poppins(
-                                                      color: primaryColor,
-                                                      fontSize: 12,
-                                                      fontWeight: FontWeight.w600,
+                                                Expanded(
+                                                  child: Container(
+                                                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                                    decoration: BoxDecoration(
+                                                      color: primaryColor.withOpacity(0.2),
+                                                      borderRadius: BorderRadius.circular(8),
+                                                    ),
+                                                    child: Text(
+                                                      "${groupe["montantCotisation"] ?? '0'} FCFA",
+                                                      style: GoogleFonts.poppins(
+                                                        color: primaryColor,
+                                                        fontSize: 12,
+                                                        fontWeight: FontWeight.w600,
+                                                      ),
+                                                      overflow: TextOverflow.ellipsis,
                                                     ),
                                                   ),
                                                 ),
                                                 SizedBox(width: 8),
-                                                Container(
-                                                  padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                                  decoration: BoxDecoration(
-                                                    color: whiteColor.withOpacity(0.2),
-                                                    borderRadius: BorderRadius.circular(8),
-                                                  ),
-                                                  child: Text(
-                                                    groupe["frequence"] ?? "Non spécifié",
-                                                    style: GoogleFonts.poppins(
-                                                      color: whiteColor,
-                                                      fontSize: 12,
-                                                      fontWeight: FontWeight.w500,
+                                                Expanded(
+                                                  child: Container(
+                                                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                                    decoration: BoxDecoration(
+                                                      color: whiteColor.withOpacity(0.2),
+                                                      borderRadius: BorderRadius.circular(8),
+                                                    ),
+                                                    child: Text(
+                                                      groupe["frequence"] ?? "Non spécifié",
+                                                      style: GoogleFonts.poppins(
+                                                        color: whiteColor,
+                                                        fontSize: 12,
+                                                        fontWeight: FontWeight.w500,
+                                                      ),
+                                                      overflow: TextOverflow.ellipsis,
                                                     ),
                                                   ),
                                                 ),
